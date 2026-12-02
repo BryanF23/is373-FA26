@@ -434,3 +434,56 @@ The local tested project and GitHub files are not fully synchronized. The local 
 4. Synchronize the tested local app, source manifest, and approved guide files with GitHub.
 5. Keep the app local for Plan; decide on hosting during Build.
 6. Ask a peer to review the source trace and evaluation plan, then record feedback and any changes.
+
+## Review 3 – Checked Release (December 2026)
+
+### Hosted application
+
+The XR Lab Knowledge Assistant is deployed and available online:
+
+- **Hosted application:** https://rag.bryanfselfhosted.xyz
+- **GitHub repository:** https://github.com/BryanF23/is373-FA26
+- **Deployment:** DigitalOcean, Docker Compose, and Traefik.
+
+### Current implementation
+
+The application uses:
+- Flask for the web application.
+- PostgreSQL with pgvector for document storage and vector search.
+- OpenAI `text-embedding-3-small` for embeddings.
+- OpenAI `gpt-4.1-mini` for answer generation.
+- Cosine similarity to retrieve relevant document chunks.
+
+The knowledge base contains six approved XR Lab guides stored as 17 chunks.
+
+### Release checks and results
+
+| Check | Result |
+|---|---|
+| Hosted application | Successfully opened and tested |
+| Database restart | Passed; all 6 documents and 17 chunks remained |
+| Web application restart | Passed; hosted app continued working |
+| Supported question | Generated an answer with retrieved sources |
+| Unsupported question | Acknowledged that the exact information was not available |
+| Repeat document import | Passed; counts remained at 6 documents and 17 chunks |
+| Database port exposure | No published Docker host port |
+| Public access | Website is accessible without logging in |
+
+### Known limitations
+
+- The website currently does not require user authentication.
+- Some retrieved sources may not be directly relevant to a question.
+- The assistant depends on the quality and coverage of the imported documents.
+- The group project case study is still in progress and is not yet published.
+
+### Setup and version
+
+The application code and setup instructions are available in the `rag-app` folder of the individual GitHub repository.
+
+The project uses Docker Compose to run PostgreSQL and the Flask application. Environment variables are used for configuration and API credentials. The approved source documents are imported using `ingest.py`.
+
+### My contribution
+
+I built and deployed the individual RAG application, prepared and imported the knowledge-base documents, configured the database and hosting, and tested the application. I also performed restart, persistence, repeat-import, supported-question, unsupported-question, and access checks.
+
+I used ChatGPT for troubleshooting and guidance during development and deployment.
