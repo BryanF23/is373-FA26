@@ -1,10 +1,50 @@
 [
   {
-    "filename": "example-guide.pdf",
-    "title": "Example guide title",
-    "source_url": "https://example.com/guide",
-    "publisher": "Publisher name",
-    "version_label": "Version or date, if known",
-    "approved": false
+    "filename": "01_meta_quest_3_basic_use.md",
+    "title": "Meta Quest 3 - Basic Headset Use",
+    "source_url": "",
+    "publisher": "XR Lab KB Starter Draft",
+    "version_label": "Draft - November 2026",
+    "approved": true
+  },
+  {
+    "filename": "02_arkio_basic_navigation.md",
+    "title": "Arkio - Basic Model Navigation",
+    "source_url": "",
+    "publisher": "XR Lab KB Starter Draft",
+    "version_label": "Draft - November 2026",
+    "approved": true
+  },
+  {
+    "filename": "03_virtualspeech_starting_a_session.md",
+    "title": "VirtualSpeech - Starting a Practice Session",
+    "source_url": "",
+    "publisher": "XR Lab KB Starter Draft",
+    "version_label": "Draft - November 2026",
+    "approved": true
+  },
+  {
+    "filename": "04_meta_quest_3_classroom_startup.md",
+    "title": "Meta Quest 3: Basic Startup and Safe Use",
+    "source_url": "https://developers.meta.com/vr/documentation/unity/unity-ovrboundary/",
+    "publisher": "Meta",
+    "version_label": "Draft - November 14, 2026",
+    "approved": true
+  },
+  {
+    "filename": "05_arkio_revit_import_and_cloud_sync.md",
+    "title": "Arkio: Importing a Revit Model and Opening It on Another Device",
+    "source_url": "https://help.arkio.is/help/articles/360003164777-revit-arkio",
+    "publisher": "Arkio Help Center",
+    "version_label": "Draft - November 14, 2026",
+    "approved": true
+  },
+  {
+    "filename": "06_virtualspeech_account_and_vr_login.md",
+    "title": "VirtualSpeech: Installing the App and Accessing Training",
+    "source_url": "https://support.virtualspeech.com/Accessing%20your%20Account-cd362999-0ed7-41da-9d07-e09cfa8cbb23",
+    "publisher": "VirtualSpeech Help Center",
+    "version_label": "Draft - November 14, 2026",
+    "approved": true
   }
 ]

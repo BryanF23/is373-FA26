@@ -1,84 +1,715 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>XR Lab Knowledge Assistant</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 850px; margin: 48px auto; padding: 0 20px; color: #202124; }
-    h1 { margin-bottom: 8px; }
-    p { line-height: 1.5; color: #555; }
-    textarea { width: 100%; min-height: 110px; padding: 12px; box-sizing: border-box; font: inherit; }
-    button { margin-top: 12px; padding: 11px 18px; border: 0; border-radius: 6px; background: #c62828; color: white; font-size: 15px; cursor: pointer; }
-    button:disabled { opacity: .6; cursor: wait; }
-    #answer { white-space: pre-wrap; line-height: 1.6; margin-top: 24px; }
-    .source { border-left: 3px solid #ccc; padding: 8px 12px; margin: 10px 0; }
-    .muted { color: #777; font-size: 13px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Lab | Knowledge Assistant</title>
+
+<style>
+:root {
+  --red: #c62828;
+  --dark: #191b20;
+  --background: #f4f5f7;
+  --white: #fff;
+  --text: #252830;
+  --muted: #777d89;
+  --border: #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+header {
+  height: 68px;
+  background: var(--dark);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  background: var(--red);
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.brand-name { font-weight: bold; }
+.brand-subtitle { color: #aaa; font-size: 11px; margin-top: 3px; }
+
+.status {
+  color: #ddd;
+  font-size: 12px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #4ade80;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+
+.layout {
+  max-width: 1400px;
+  margin: 35px auto;
+  padding: 0 25px;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 25px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 15px;
+  height: fit-content;
+}
+
+.sidebar-label {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin: 5px 10px 13px;
+}
+
+.category {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #424650;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  margin-bottom: 5px;
+}
+
+.category:hover {
+  background: #f7eeee;
+}
+
+.category.active {
+  background: #fceaea;
+  color: var(--red);
+  font-weight: bold;
+}
+
+.category-icon {
+  width: 24px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.sidebar-note {
+  margin: 25px 8px 5px;
+  padding-top: 17px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* MAIN */
+
+main { min-width: 0; }
+
+.eyebrow {
+  color: var(--red);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 31px;
+  margin: 0 0 12px;
+}
+
+.description {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 3px 14px rgba(0,0,0,.025);
+  margin-bottom: 22px;
+}
+
+/* SUGGESTED QUESTIONS */
+
+.suggested-heading {
+  font-size: 14px;
+  margin: 0 0 13px;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.suggestion {
+  background: white;
+  border: 1px solid var(--border);
+  color: #444;
+  padding: 10px 13px;
+  border-radius: 7px;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.suggestion:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* QUESTION FORM */
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 115px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: var(--red);
+}
+
+.form-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+button.submit {
+  background: var(--red);
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button.submit:hover { background: #a51f1f; }
+button:disabled { opacity: .6; cursor: wait; }
+
+/* ANSWER */
+
+.answer-card {
+  display: none;
+}
+
+.answer-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 15px;
+  margin-bottom: 18px;
+}
+
+.answer-icon {
+  background: #fceaea;
+  color: var(--red);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.answer-heading h2 {
+  font-size: 15px;
+  margin: 0;
+}
+
+#answer {
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #414550;
+}
+
+.error { color: #b42318 !important; }
+
+/* SOURCES */
+
+#sources { margin-top: 25px; }
+
+.sources-heading {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.source {
+  background: #fafafa;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 9px;
+}
+
+.source-title {
+  font-weight: bold;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.source-section, .similarity {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.source a {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--red);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media(max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    padding: 15px;
+  }
+
+  .category-list {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .category {
+    width: auto;
+  }
+}
+
+@media(max-width: 550px) {
+  header { padding: 0 15px; }
+  .layout { padding: 0 14px; }
+  h1 { font-size: 26px; }
+
+  .form-bottom {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  button.submit { width: 100%; }
+}
+</style>
 </head>
+
 <body>
-  <h1>XR Lab Knowledge Assistant</h1>
-  <p>Ask a question about approved XR Lab guides, headsets, or applications. Answers should be based on the documents added to the knowledge base.</p>
-  <form id="question-form">
-    <label for="question"><strong>Your question</strong></label>
-    <textarea id="question" placeholder="Example: How do I navigate a model in Arkio?" required></textarea>
-    <button id="submit" type="submit">Ask question</button>
-  </form>
-  <div id="answer" aria-live="polite"></div>
-  <div id="sources"></div>
-  <script>
-    const form = document.getElementById("question-form");
-    const button = document.getElementById("submit");
-    const answer = document.getElementById("answer");
-    const sources = document.getElementById("sources");
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      button.disabled = true;
-      answer.textContent = "Searching the knowledge base...";
-      sources.replaceChildren();
-      try {
-        const response = await fetch("/api/ask", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question: document.getElementById("question").value })
-        });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || "The request failed.");
-        answer.textContent = data.answer || "";
-        if (data.sources && data.sources.length) {
-          const heading = document.createElement("h2");
-          heading.textContent = "Sources";
-          sources.appendChild(heading);
-          data.sources.forEach((source) => {
-            const item = document.createElement("div");
-            item.className = "source";
-            const title = document.createElement("strong");
-            title.textContent = source.title;
-            item.appendChild(title);
-            const section = document.createElement("div");
-            section.textContent = source.section;
-            item.appendChild(section);
-            if (source.url) {
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">XR</div>
+    <div>
+      <div class="brand-name">XR Lab</div>
+      <div class="brand-subtitle">Knowledge Assistant</div>
+    </div>
+  </div>
+
+  <div class="status">
+    <span class="status-dot"></span>
+    Assistant Online
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+
+    <div class="sidebar-label">KNOWLEDGE BASE</div>
+
+    <div class="category-list">
+
+      <button type="button" class="category active" data-category="general">
+        <span class="category-icon">⌂</span>
+        General Support
+      </button>
+
+      <button type="button" class="category" data-category="quest">
+        <span class="category-icon">🥽</span>
+        Meta Quest 3
+      </button>
+
+      <button type="button" class="category" data-category="arkio">
+        <span class="category-icon">🏗️</span>
+        Arkio
+      </button>
+
+      <button type="button" class="category" data-category="virtualspeech">
+        <span class="category-icon">🎤</span>
+        VirtualSpeech
+      </button>
+
+    </div>
+
+    <div class="sidebar-note">
+      <strong>XR Lab Support</strong>
+      <p>Find information about headsets, applications, and XR learning resources.</p>
+    </div>
+
+  </aside>
+
+  <main>
+
+    <div class="eyebrow">NJIT · EXTENDED REALITY LAB</div>
+
+    <h1>How can I help you?</h1>
+
+    <p class="description">
+      Ask questions about XR Lab equipment, applications, and learning resources.
+      The assistant searches the knowledge base for relevant information.
+    </p>
+
+    <section class="card">
+
+      <h3 class="suggested-heading">Suggested questions</h3>
+
+      <div class="suggestions" id="suggestions"></div>
+
+    </section>
+
+    <section class="card">
+
+      <form id="question-form">
+
+        <label for="question">Ask the XR Lab Assistant</label>
+
+        <textarea
+          id="question"
+          placeholder="Type your question here..."
+          required
+        ></textarea>
+
+        <div class="form-bottom">
+          <span class="hint">
+            Answers are based on available knowledge-base documents.
+          </span>
+
+          <button class="submit" id="submit" type="submit">
+            Ask Assistant →
+          </button>
+        </div>
+
+      </form>
+
+    </section>
+
+    <section class="card answer-card" id="answer-card">
+
+      <div class="answer-heading">
+        <div class="answer-icon">XR</div>
+        <h2>Assistant Response</h2>
+      </div>
+
+      <div id="answer"></div>
+      <div id="sources"></div>
+
+    </section>
+
+  </main>
+
+</div>
+
+<footer>
+  NJIT Extended Reality Lab · Knowledge Assistant
+</footer>
+
+<script>
+const form = document.getElementById("question-form");
+const question = document.getElementById("question");
+const button = document.getElementById("submit");
+const answer = document.getElementById("answer");
+const sources = document.getElementById("sources");
+const answerCard = document.getElementById("answer-card");
+const suggestions = document.getElementById("suggestions");
+
+// Currently selected category.
+// General Support is selected by default.
+let selectedCategory = "general";
+
+const questionSets = {
+  general: [
+    "What applications are available in the XR Lab?",
+    "How do I get help with an XR headset?",
+    "What should I do before using a VR headset?"
+  ],
+
+  quest: [
+    "How do I use a Meta Quest 3?",
+    "How do I adjust the headset?",
+    "What should I do if a controller stops responding?"
+  ],
+
+  arkio: [
+    "How do I navigate a model in Arkio?",
+    "How do I move around a model?",
+    "How do I view a Revit model in Arkio?"
+  ],
+
+  virtualspeech: [
+    "How do I start a VirtualSpeech session?",
+    "How do I begin a practice session?",
+    "What should I do before starting VirtualSpeech?"
+  ]
+};
+
+function showSuggestions(category) {
+  suggestions.replaceChildren();
+
+  questionSets[category].forEach((text) => {
+    const item = document.createElement("button");
+
+    item.type = "button";
+    item.className = "suggestion";
+    item.textContent = text;
+
+    item.addEventListener("click", () => {
+      question.value = text;
+      question.focus();
+    });
+
+    suggestions.appendChild(item);
+  });
+}
+
+// Handle sidebar category selection.
+document.querySelectorAll(".category").forEach((item) => {
+  item.addEventListener("click", () => {
+
+    document.querySelectorAll(".category").forEach((button) => {
+      button.classList.remove("active");
+    });
+
+    item.classList.add("active");
+
+    // Save the selected category for the API request.
+    selectedCategory = item.dataset.category;
+
+    // Update suggested questions.
+    showSuggestions(selectedCategory);
+
+  });
+});
+
+// Load general support questions initially.
+showSuggestions("general");
+
+// Send question and selected category to Flask.
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const userQuestion = question.value.trim();
+
+  if (!userQuestion) return;
+
+  button.disabled = true;
+  button.textContent = "Searching...";
+
+  answerCard.style.display = "block";
+  answer.classList.remove("error");
+  answer.textContent = "Searching the knowledge base...";
+  sources.replaceChildren();
+
+  try {
+
+    const response = await fetch("/api/ask", {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+        question: userQuestion,
+
+        // This tells Flask which documents to search.
+        category: selectedCategory
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "The request failed.");
+    }
+
+    answer.textContent = data.answer || "No answer was returned.";
+
+    if (data.sources && data.sources.length) {
+
+      const heading = document.createElement("h3");
+      heading.className = "sources-heading";
+      heading.textContent = "Sources used";
+
+      sources.appendChild(heading);
+
+      // Remove duplicate source titles.
+      const uniqueSources = [];
+      const seen = new Set();
+
+      data.sources.forEach((source) => {
+
+        const key = `${source.title}|${source.url || ""}`;
+
+        if (!seen.has(key)) {
+          seen.add(key);
+          uniqueSources.push(source);
+        }
+
+      });
+
+      uniqueSources.forEach((source) => {
+
+        const item = document.createElement("div");
+        item.className = "source";
+
+        const title = document.createElement("div");
+        title.className = "source-title";
+        title.textContent = source.title || "Untitled source";
+
+        item.appendChild(title);
+
+        const section = document.createElement("div");
+        section.className = "source-section";
+        section.textContent = source.section || "General section";
+
+        item.appendChild(section);
+
+        if (source.url) {
+
+          try {
+
+            const url = new URL(source.url, window.location.origin);
+
+            if (url.protocol === "https:" || url.protocol === "http:") {
+
               const link = document.createElement("a");
-              link.href = source.url;
+
+              link.href = url.href;
               link.target = "_blank";
               link.rel = "noopener noreferrer";
-              link.textContent = "Open source";
+              link.textContent = "Open source →";
+
               item.appendChild(link);
+
             }
-            const score = document.createElement("div");
-            score.className = "muted";
-            score.textContent = "Similarity: " + source.similarity;
-            item.appendChild(score);
-            sources.appendChild(item);
-          });
+
+          } catch {
+            // Skip invalid URLs.
+          }
+
         }
-      } catch (error) {
-        answer.textContent = "Error: " + error.message;
-      } finally {
-        button.disabled = false;
-      }
+
+        const score = document.createElement("div");
+        score.className = "similarity";
+
+        score.textContent = "Similarity: " +
+          (Number.isFinite(Number(source.similarity))
+            ? Number(source.similarity).toFixed(4)
+            : "N/A");
+
+        item.appendChild(score);
+        sources.appendChild(item);
+
+      });
+
+    }
+
+    answerCard.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
     });
-  </script>
+
+  } catch (error) {
+
+    answer.classList.add("error");
+    answer.textContent = "Error: " + error.message;
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Ask Assistant →";
+
+  }
+
+});
+</script>
+
 </body>
 </html>

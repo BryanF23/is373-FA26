@@ -1,7 +1,7 @@
+
 services:
   db:
     image: pgvector/pgvector:pg16
-    container_name: xrlab-rag-db
     environment:
       POSTGRES_DB: xrlab
       POSTGRES_USER: raguser
@@ -16,6 +16,19 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+  web:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://raguser:ragpass@db:5432/xrlab
+    restart: unless-stopped
 
 volumes:
   xrlab_rag_data:
