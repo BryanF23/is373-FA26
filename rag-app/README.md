@@ -1,3 +1,7 @@
+> **Current status — December 2026:** This RAG project has since been implemented and deployed. The live XR Lab Knowledge Assistant is available at https://rag.bryanfselfhosted.xyz. The current stack is Flask, PostgreSQL with pgvector, OpenAI `text-embedding-3-small` embeddings, and `gpt-4.1-mini` answer generation. The Review 3 release record later in this document describes the hosted checks. Earlier statements below that say the app is only planned, that pgvector has not been installed, or that the app is not hosted are historical Plan-stage notes and are superseded by the implementation and Review 3 sections. See [the individual final demo guide](../FINAL-DEMO-GUIDE.md) for the current walkthrough and remaining evidence to collect.
+
+---
+
 # 2. RAG app + technical research
 
 ## Project idea
