@@ -4,7 +4,7 @@ This document is a preparation guide for the individual portfolio and RAG demons
 
 ## Hosted deliverables
 
-- **Portfolio source:** `portfolio-career/` (published with GitHub Pages).
+- **Portfolio:** https://bryanf23.github.io/is373-FA26/ (published with GitHub Pages from `portfolio-career/`).
 - **RAG application:** https://rag.bryanfselfhosted.xyz
 - **Repository:** https://github.com/BryanF23/is373-FA26
 - **RAG deployment:** DigitalOcean with Docker Compose and Traefik.
