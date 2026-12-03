@@ -1,3 +1,7 @@
+> **Current status — December 2026:** The portfolio homepage is now implemented and published at https://bryanf23.github.io/is373-FA26/. GitHub Actions completed the Pages deployment successfully for the December 3 portfolio update. The current design uses an editorial layout and includes About, Experience, Projects, NJIT feature stories, Skills, and Contact sections. The planning and review sections below remain useful as the research record, but items marked “not yet done” or “in progress” should still be treated as incomplete unless new evidence has been added. In particular, the repository does not yet show completed individual case-study pages or a recorded peer-review/retest cycle.
+
+---
+
 # 1. Portfolio + career research
 
 ## Purpose and intended reader
