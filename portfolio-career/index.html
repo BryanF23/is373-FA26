@@ -12,6 +12,32 @@
   <link rel="stylesheet" href="styles.css">
 
   <style>
+    /* Personal introduction */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.55fr);
+      gap: 55px;
+      align-items: center;
+    }
+    .hero-copy { min-width: 0; }
+    .hero h1 { max-width: 760px; }
+    .hero-photo-wrap {
+      width: 100%;
+      max-width: 310px;
+      justify-self: end;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #e8e8e8;
+    }
+    .hero-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+
     /* NJIT editorial feature stories */
 
     .feature-story {
@@ -83,6 +109,15 @@
     }
 
     @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 60px 0;
+      }
+      .hero-photo-wrap {
+        justify-self: start;
+        max-width: 240px;
+      }
       .feature-story {
         grid-template-columns: 1fr;
         gap: 20px;
@@ -112,25 +147,35 @@
     <!-- HERO -->
 
     <section class="hero" id="home">
-      <p class="eyebrow">Human-Computer Interaction · XR · Applied Technology</p>
-
-      <h1>Exploring how people experience technology.</h1>
-
-      <p class="lead">
-        I'm a Human-Computer Interaction student at NJIT interested in
-        extended reality, interactive experiences, and practical AI tools.
-        I enjoy exploring technology and building solutions around real
-        user needs.
-      </p>
-
-      <div class="hero-actions">
-        <a class="button primary" href="#projects">Explore my work</a>
-        <a class="button secondary" href="#contact">Get in touch</a>
+      <div class="hero-copy">
+        <p class="eyebrow">Bryan Fontanez · NJIT</p>
+        <h1>Human-Computer Interaction Student</h1>
+        <p class="lead">
+          I'm a Human-Computer Interaction student at NJIT interested in
+          how people interact with technology and how digital experiences
+          can be improved. My interests include user experience design,
+          extended reality (XR), and applied AI.
+        </p>
+        <p class="lead">
+          Through my coursework and work in NJIT's XR Lab, I've explored
+          immersive technology, built interactive projects, and helped
+          students and faculty discover new ways to use VR. I enjoy
+          learning new tools, solving technical problems, and creating
+          experiences that bring people and technology together.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">Explore my work</a>
+          <a class="button secondary" href="#contact">Get in touch</a>
+        </div>
+        <div class="hero-note">
+          <span class="availability-dot"></span>
+          <span>NJIT · Human-Computer Interaction</span>
+        </div>
       </div>
-
-      <div class="hero-note">
-        <span class="availability-dot"></span>
-        <span>Human-Computer Interaction · NJIT</span>
+      <div class="hero-photo-wrap">
+        <img class="hero-photo"
+             src="images/bryan-graduation.webp"
+             alt="Bryan Fontanez in his graduation cap and gown">
       </div>
     </section>
 
