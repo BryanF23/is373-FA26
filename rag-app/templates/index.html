@@ -1,858 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XR Lab | Knowledge Assistant</title>
-
+<meta name="theme-color" content="#f4f3ef">
+<meta name="description" content="Ask questions about XR Lab equipment and applications. Review the source material behind each answer.">
+<title>XR Lab Knowledge Assistant</title>
 <style>
-:root {
-  --red: #b21f24;
-  --dark: #111111;
-  --background: #ffffff;
-  --white: #ffffff;
-  --text: #171717;
-  --muted: #666666;
-  --border: #d8d8d8;
-  --light-gray: #f7f7f7;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--background);
-  color: var(--text);
-}
-
-/* HEADER */
-
-header {
-  min-height: 76px;
-  background: var(--white);
-  color: var(--dark);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 5%;
-  border-bottom: 3px solid var(--dark);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.brand-icon {
-  background: var(--dark);
-  color: white;
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 17px;
-  font-weight: bold;
-  border-radius: 0;
-}
-
-.brand-name {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 22px;
-  font-weight: bold;
-  letter-spacing: -0.5px;
-}
-
-.brand-subtitle {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 3px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.status {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.status-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background: #31965b;
-  border-radius: 50%;
-  margin-right: 7px;
-}
-
-/* MAIN LAYOUT */
-
-.layout {
-  max-width: 1400px;
-  margin: 38px auto;
-  padding: 0 5%;
-  display: grid;
-  grid-template-columns: 245px minmax(0, 1fr);
-  gap: 42px;
-}
-
-/* SIDEBAR */
-
-.sidebar {
-  background: white;
-  border: none;
-  border-right: 1px solid var(--border);
-  border-radius: 0;
-  padding: 8px 25px 20px 0;
-  height: fit-content;
-}
-
-.sidebar-label {
-  font-size: 11px;
-  font-weight: bold;
-  color: var(--muted);
-  letter-spacing: 1.5px;
-  margin: 5px 0 17px;
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--dark);
-}
-
-.category {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  gap: 11px;
-  padding: 13px 10px;
-  border: 0;
-  border-bottom: 1px solid #eeeeee;
-  border-radius: 0;
-  background: transparent;
-  color: #333333;
-  font-size: 13px;
-  text-align: left;
-  cursor: pointer;
-  margin-bottom: 0;
-  transition: background 0.2s, color 0.2s;
-}
-
-.category:hover {
-  background: var(--light-gray);
-  color: var(--red);
-}
-
-.category.active {
-  background: #f8eeee;
-  color: var(--red);
-  font-weight: bold;
-  border-left: 3px solid var(--red);
-}
-
-.category-icon {
-  width: 24px;
-  text-align: center;
-  font-size: 16px;
-}
-
-.sidebar-note {
-  margin: 28px 0 5px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-.sidebar-note strong {
-  color: var(--dark);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 15px;
-}
-
-/* MAIN CONTENT */
-
-main {
-  min-width: 0;
-}
-
-.eyebrow {
-  color: var(--red);
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1.8px;
-  margin-bottom: 15px;
-  text-transform: uppercase;
-}
-
-h1 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(34px, 4vw, 48px);
-  line-height: 1.1;
-  letter-spacing: -1.5px;
-  margin: 0 0 15px;
-  color: var(--dark);
-}
-
-.description {
-  color: #555555;
-  line-height: 1.7;
-  font-size: 15px;
-  max-width: 720px;
-  margin-bottom: 32px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--border);
-}
-
-/* CONTENT SECTIONS */
-
-.card {
-  background: white;
-  border: none;
-  border-top: 2px solid var(--dark);
-  border-radius: 0;
-  padding: 22px 0 25px;
-  box-shadow: none;
-  margin-bottom: 28px;
-}
-
-/* SUGGESTED QUESTIONS */
-
-.suggested-heading {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 20px;
-  margin: 0 0 18px;
-  color: var(--dark);
-}
-
-.suggestions {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.suggestion {
-  background: white;
-  border: none;
-  border-bottom: 1px solid #e5e5e5;
-  color: #333333;
-  padding: 13px 5px;
-  border-radius: 0;
-  font-size: 13px;
-  cursor: pointer;
-  text-align: left;
-  transition: color 0.2s, padding-left 0.2s;
-}
-
-.suggestion:hover {
-  color: var(--red);
-  padding-left: 10px;
-  background: var(--light-gray);
-}
-
-/* QUESTION FORM */
-
-label {
-  display: block;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 20px;
-  font-weight: bold;
-  margin-bottom: 15px;
-}
-
-textarea {
-  width: 100%;
-  min-height: 125px;
-  resize: vertical;
-  border: 1px solid #cfcfcf;
-  border-radius: 0;
-  padding: 16px;
-  font-family: Arial, sans-serif;
-  font-size: 14px;
-  line-height: 1.6;
-  outline: none;
-  background: #ffffff;
-}
-
-textarea:focus {
-  border-color: var(--dark);
-  box-shadow: inset 0 0 0 1px var(--dark);
-}
-
-textarea::placeholder {
-  color: #999999;
-}
-
-.form-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 15px;
-}
-
-.hint {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-button.submit {
-  background: var(--red);
-  color: white;
-  border: 1px solid var(--red);
-  border-radius: 0;
-  padding: 13px 22px;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 0.3px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-button.submit:hover {
-  background: #86191d;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-/* ANSWER SECTION */
-
-.answer-card {
-  display: none;
-  border-top: 3px solid var(--dark);
-  padding-top: 24px;
-}
-
-.answer-heading {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 17px;
-  margin-bottom: 20px;
-}
-
-.answer-icon {
-  background: var(--dark);
-  color: white;
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border-radius: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: bold;
-}
-
-.answer-heading h2 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 21px;
-  margin: 0;
-}
-
-#answer {
-  white-space: pre-wrap;
-  font-size: 15px;
-  line-height: 1.9;
-  color: #292929;
-}
-
-.error {
-  color: #b42318 !important;
-}
-
-/* SOURCES */
-
-#sources {
-  margin-top: 30px;
-  border-top: 1px solid var(--border);
-  padding-top: 20px;
-}
-
-.sources-heading {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 19px;
-  margin: 0 0 15px;
-}
-
-.source {
-  background: #fafafa;
-  border: none;
-  border-left: 3px solid #c7c7c7;
-  border-radius: 0;
-  padding: 15px 18px;
-  margin-top: 10px;
-}
-
-.source-title {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: bold;
-  font-size: 16px;
-  margin-bottom: 7px;
-  color: var(--dark);
-}
-
-.source-section,
-.similarity {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 7px;
-}
-
-.source a {
-  display: inline-block;
-  margin-top: 10px;
-  font-size: 12px;
-  color: var(--red);
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.source a:hover {
-  text-decoration: underline;
-}
-
-/* FOOTER */
-
-footer {
-  border-top: 1px solid var(--border);
-  text-align: center;
-  padding: 24px;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 0.3px;
-}
-
-/* TABLET */
-
-@media(max-width: 800px) {
-  .layout {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-
-  .sidebar {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-    padding: 0 0 18px;
-  }
-
-  .category-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-
-  .category {
-    width: auto;
-    border: 1px solid var(--border);
-    padding: 10px 12px;
-  }
-
-  .category.active {
-    border: 1px solid var(--red);
-  }
-
-  .sidebar-note {
-    display: none;
-  }
-}
-
-/* MOBILE */
-
-@media(max-width: 550px) {
-  header {
-    padding: 12px 16px;
-  }
-
-  .brand-name {
-    font-size: 19px;
-  }
-
-  .status {
-    font-size: 10px;
-  }
-
-  .layout {
-    padding: 0 18px;
-    margin: 25px auto;
-  }
-
-  h1 {
-    font-size: 34px;
-  }
-
-  .description {
-    font-size: 13px;
-  }
-
-  .category {
-    font-size: 11px;
-    padding: 9px;
-  }
-
-  .form-bottom {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  button.submit {
-    width: 100%;
-  }
-
-  .card {
-    padding-top: 18px;
-  }
-
-  .answer-heading h2 {
-    font-size: 18px;
-  }
-}
+:root{--bg:#f4f3ef;--paper:#fffefa;--ink:#17211f;--muted:#69716d;--line:#d9dcd5;--accent:#b94b36;--green:#315d4c;--soft:#e8ece5;--max:1120px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}button,textarea{font:inherit}a{color:inherit}.skip-link{position:absolute;top:-60px;left:14px;background:var(--ink);color:white;padding:10px;z-index:10}.skip-link:focus{top:12px}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100vw - var(--max))/2),24px);background:rgba(255,254,250,.85)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand-mark{width:37px;height:37px;background:var(--ink);color:white;display:grid;place-items:center;font:700 13px Georgia,serif}.brand-name{font:700 17px Georgia,serif}.brand-sub{display:block;color:var(--muted);font-size:9px;letter-spacing:1.2px;text-transform:uppercase;margin-top:1px}.header-right{display:flex;align-items:center;gap:18px}.header-status{font-size:11px;color:var(--muted)}.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#6e9b77;margin-right:7px}.portfolio-link{font-size:11px;font-weight:700;color:var(--green);text-decoration:none}
+main{max-width:var(--max);margin:0 auto;padding:55px 24px 80px}.intro{max-width:740px;margin-bottom:30px}.eyebrow{font:500 10px 'Courier New',monospace;letter-spacing:1.4px;color:var(--accent);text-transform:uppercase;margin:0 0 13px}.intro h1{font:500 clamp(34px,5vw,53px)/1.08 Georgia,serif;letter-spacing:-1.5px;margin:0 0 12px}.intro-copy{font-size:14px;color:#5e6862;max-width:650px;margin:0}
+.workspace{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;align-items:start}.sidebar,.chat-panel{background:var(--paper);border:1px solid var(--line)}.sidebar{padding:20px}.sidebar-title{font:700 10px 'Courier New',monospace;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin:0 0 13px}.category-list{display:grid;gap:6px}.category{width:100%;display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid transparent;background:transparent;color:#47514b;text-align:left;font-size:12px;cursor:pointer}.category:hover{background:#f5f5ef}.category.active{background:var(--soft);border-color:#d7dfd4;color:var(--green);font-weight:700}.category-icon{width:20px;font-size:15px;text-align:center}.sidebar-note{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;color:var(--muted);font-size:11px;line-height:1.65}.sidebar-note strong{display:block;color:var(--ink);font:700 14px Georgia,serif;margin-bottom:5px}.scope-note{margin-top:14px;padding:11px;background:#f3f2ec;border-left:2px solid #aab7a9;font-size:10px;color:#5d6861}
+.chat-panel{min-height:560px;display:flex;flex-direction:column}.chat-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.chat-head strong{font:700 15px Georgia,serif}.chat-head span{font-size:10px;color:var(--muted)}.chat-body{padding:22px;flex:1}.welcome{max-width:620px}.assistant-label{font:700 9px 'Courier New',monospace;letter-spacing:1px;color:var(--green);text-transform:uppercase}.welcome h2{font:500 25px Georgia,serif;margin:8px 0}.welcome>p{font-size:12px;color:var(--muted);margin:0 0 22px}.suggested-title{font-size:10px;font-weight:700;color:#626d65;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}.suggestions{display:flex;flex-wrap:wrap;gap:7px}.suggestion{background:#f5f5ef;border:1px solid var(--line);padding:8px 10px;text-align:left;color:#46524a;font-size:11px;cursor:pointer}.suggestion:hover{border-color:#91a495;background:#edf1e9}.conversation{display:grid;gap:16px}.message{max-width:88%;padding:13px 15px;font-size:13px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{margin-left:auto;background:var(--ink);color:white}.message.assistant{background:#f2f3ed;border-left:2px solid var(--green)}.message.error{background:#fff1ed;border-left:2px solid #b42318;color:#8c261d}.message-meta{display:block;font:700 9px 'Courier New',monospace;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}.message.assistant .message-meta{color:var(--green)}.sources{margin:18px 0 0 0;padding-top:16px;border-top:1px solid var(--line)}.sources h3{font:500 18px Georgia,serif;margin:0 0 10px}.source-card{border:1px solid var(--line);padding:13px 14px;margin-top:8px;background:#fffefa}.source-title{font:700 13px Georgia,serif}.source-section,.source-score{font-size:10px;color:var(--muted);margin-top:4px}.source-card a{display:inline-block;margin-top:9px;font-size:11px;font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:3px}.source-score{color:#7a6655}.no-source{font-size:11px;color:var(--muted);background:#f5f4ee;padding:11px}
+.composer{border-top:1px solid var(--line);padding:16px 20px 18px}.composer label{display:block;font:700 11px Georgia,serif;margin-bottom:9px}.composer-row{display:flex;gap:9px;align-items:stretch}.composer textarea{flex:1;min-height:52px;max-height:140px;resize:vertical;border:1px solid #cdd2c9;background:white;padding:12px;font-size:12px;line-height:1.5;outline:none}.composer textarea:focus{border-color:var(--green);box-shadow:0 0 0 2px #315d4c22}.submit{align-self:stretch;border:1px solid var(--ink);background:var(--ink);color:white;padding:0 17px;font-size:11px;font-weight:700;cursor:pointer}.submit:hover{background:var(--green);border-color:var(--green)}.submit:disabled{opacity:.6;cursor:wait}.composer-hint{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:9px;color:var(--muted)}
+footer{max-width:var(--max);margin:0 auto;padding:20px 24px 30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:10px}
+@media(max-width:760px){header{padding:0 18px}.workspace{grid-template-columns:1fr}.sidebar{padding:14px}.category-list{display:flex;flex-wrap:wrap}.category{width:auto;border-color:var(--line);padding:8px 10px}.sidebar-note,.scope-note{display:none}main{padding:38px 16px 55px}.chat-panel{min-height:520px}.chat-body{padding:17px}.message{max-width:96%}}
+@media(max-width:480px){.header-status{display:none}.intro h1{font-size:37px}.composer-row{flex-direction:column}.submit{padding:13px}.composer-hint{display:block}.composer-hint span{display:block;margin-top:3px}footer{padding:18px;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
-
 <body>
-
+<a class="skip-link" href="#main">Skip to assistant</a>
 <header>
-  <div class="brand">
-    <div class="brand-icon">XR</div>
-    <div>
-      <div class="brand-name">XR Lab</div>
-      <div class="brand-subtitle">Knowledge Assistant</div>
-    </div>
-  </div>
-
-  <div class="status">
-    <span class="status-dot"></span>
-    Assistant Online
-  </div>
+  <a class="brand" href="/" aria-label="XR Lab Knowledge Assistant home"><span class="brand-mark">XR</span><span><span class="brand-name">XR Lab</span><span class="brand-sub">Knowledge Assistant</span></span></a>
+  <div class="header-right"><span class="header-status"><span class="status-dot"></span>Document-grounded answers</span><a class="portfolio-link" href="https://bryanf23.github.io/is373-FA26/" target="_blank" rel="noopener noreferrer">About this project ↗</a></div>
 </header>
-
-<div class="layout">
-
-  <aside class="sidebar">
-
-    <div class="sidebar-label">KNOWLEDGE BASE</div>
-
-    <div class="category-list">
-
-      <button type="button" class="category active" data-category="general">
-        <span class="category-icon">⌂</span>
-        General Support
-      </button>
-
-      <button type="button" class="category" data-category="quest">
-        <span class="category-icon">🥽</span>
-        Meta Quest 3
-      </button>
-
-      <button type="button" class="category" data-category="arkio">
-        <span class="category-icon">🏗️</span>
-        Arkio
-      </button>
-
-      <button type="button" class="category" data-category="virtualspeech">
-        <span class="category-icon">🎤</span>
-        VirtualSpeech
-      </button>
-
-    </div>
-
-    <div class="sidebar-note">
-      <strong>XR Lab Support</strong>
-      <p>Find information about headsets, applications, and XR learning resources.</p>
-    </div>
-
-  </aside>
-
-  <main>
-
-    <div class="eyebrow">NJIT · EXTENDED REALITY LAB</div>
-
-    <h1>How can I help you?</h1>
-
-    <p class="description">
-      Ask questions about XR Lab equipment, applications, and learning resources.
-      The assistant searches the knowledge base for relevant information.
-    </p>
-
-    <section class="card">
-
-      <h3 class="suggested-heading">Suggested questions</h3>
-
-      <div class="suggestions" id="suggestions"></div>
-
-    </section>
-
-    <section class="card">
-
-      <form id="question-form">
-
-        <label for="question">Ask the XR Lab Assistant</label>
-
-        <textarea
-          id="question"
-          placeholder="Type your question here..."
-          required
-        ></textarea>
-
-        <div class="form-bottom">
-          <span class="hint">
-            Answers are based on available knowledge-base documents.
-          </span>
-
-          <button class="submit" id="submit" type="submit">
-            Ask Assistant →
-          </button>
-        </div>
-
-      </form>
-
-    </section>
-
-    <section class="card answer-card" id="answer-card">
-
-      <div class="answer-heading">
-        <div class="answer-icon">XR</div>
-        <h2>Assistant Response</h2>
+<main id="main">
+  <section class="intro"><p class="eyebrow">NJIT · Extended Reality Lab</p><h1>Find the guidance you need.</h1><p class="intro-copy">Ask about XR Lab equipment and applications. The assistant searches the available documentation and shows the sources it used, so you can review the original guidance.</p></section>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Knowledge base filters">
+      <p class="sidebar-title">Search within</p>
+      <div class="category-list">
+        <button type="button" class="category active" data-category="general" aria-pressed="true"><span class="category-icon">⌂</span>All available guides</button>
+        <button type="button" class="category" data-category="quest" aria-pressed="false"><span class="category-icon">🥽</span>Meta Quest</button>
+        <button type="button" class="category" data-category="arkio" aria-pressed="false"><span class="category-icon">▧</span>Arkio</button>
+        <button type="button" class="category" data-category="virtualspeech" aria-pressed="false"><span class="category-icon">◉</span>VirtualSpeech</button>
       </div>
-
-      <div id="answer"></div>
-      <div id="sources"></div>
-
+      <div class="sidebar-note"><strong>Check the source.</strong>Answers are generated from retrieved passages. Open the cited material to confirm details before following instructions.</div>
+      <div class="scope-note">The assistant can only answer from documents currently included in its knowledge base.</div>
+    </aside>
+    <section class="chat-panel" aria-label="Assistant conversation">
+      <div class="chat-head"><strong>XR Lab Assistant</strong><span id="category-label">Searching all available guides</span></div>
+      <div class="chat-body">
+        <div class="welcome" id="welcome">
+          <span class="assistant-label">Knowledge assistant</span>
+          <h2>What are you trying to do?</h2>
+          <p>Choose an example or write your own question. Specific questions about a task usually work best.</p>
+          <div class="suggested-title">Example questions</div>
+          <div class="suggestions" id="suggestions"></div>
+        </div>
+        <div class="conversation" id="conversation" aria-live="polite" aria-relevant="additions text"></div>
+      </div>
+      <form class="composer" id="question-form">
+        <label for="question">Your question</label>
+        <div class="composer-row"><textarea id="question" rows="2" placeholder="For example: How do I import a Revit model into Arkio?" required></textarea><button class="submit" id="submit" type="submit">Send question ↗</button></div>
+        <div class="composer-hint"><span>Enter to send · Shift + Enter for a new line</span><span>Answers may be incomplete. Check the sources.</span></div>
+      </form>
     </section>
-
-  </main>
-
-</div>
-
-<footer>
-  NJIT Extended Reality Lab · Knowledge Assistant
-</footer>
-
+  </div>
+</main>
+<footer><span>NJIT Extended Reality Lab · Knowledge Assistant</span><span>Built by Bryan Fontanez</span></footer>
 <script>
-const form = document.getElementById("question-form");
-const question = document.getElementById("question");
-const button = document.getElementById("submit");
-const answer = document.getElementById("answer");
-const sources = document.getElementById("sources");
-const answerCard = document.getElementById("answer-card");
-const suggestions = document.getElementById("suggestions");
-
-// Currently selected category.
-// General Support is selected by default.
-let selectedCategory = "general";
-
-const questionSets = {
-  general: [
-    "What applications are available in the XR Lab?",
-    "How do I get help with an XR headset?",
-    "What should I do before using a VR headset?"
-  ],
-
-  quest: [
-    "How do I use a Meta Quest 3?",
-    "How do I adjust the headset?",
-    "What should I do if a controller stops responding?"
-  ],
-
-  arkio: [
-    "How do I navigate a model in Arkio?",
-    "How do I move around a model?",
-    "How do I view a Revit model in Arkio?"
-  ],
-
-  virtualspeech: [
-    "How do I start a VirtualSpeech session?",
-    "How do I begin a practice session?",
-    "What should I do before starting VirtualSpeech?"
-  ]
+const form=document.getElementById("question-form");
+const question=document.getElementById("question");
+const submit=document.getElementById("submit");
+const conversation=document.getElementById("conversation");
+const welcome=document.getElementById("welcome");
+const suggestions=document.getElementById("suggestions");
+const categoryLabel=document.getElementById("category-label");
+let selectedCategory="general";
+const questionSets={
+ general:["What applications are available in the XR Lab?","How do I get help with an XR headset?","What should I check before using a VR headset?"],
+ quest:["How do I use a Meta Quest 3?","What should I do if a controller stops responding?","How do I adjust the headset?"],
+ arkio:["How do I view a Revit model in Arkio?","How do I import a Revit model?","How do I open a model on another device?"],
+ virtualspeech:["How do I start a VirtualSpeech session?","How do I begin a practice session?","What should I do before starting VirtualSpeech?"]
 };
-
-function showSuggestions(category) {
-  suggestions.replaceChildren();
-
-  questionSets[category].forEach((text) => {
-    const item = document.createElement("button");
-
-    item.type = "button";
-    item.className = "suggestion";
-    item.textContent = text;
-
-    item.addEventListener("click", () => {
-      question.value = text;
-      question.focus();
-    });
-
-    suggestions.appendChild(item);
-  });
+const labels={general:"Searching all available guides",quest:"Searching Meta Quest guides",arkio:"Searching Arkio guides",virtualspeech:"Searching VirtualSpeech guides"};
+function addMessage(kind,label,text){const node=document.createElement("div");node.className="message "+kind;const meta=document.createElement("span");meta.className="message-meta";meta.textContent=label;node.append(meta,document.createTextNode(text));conversation.appendChild(node);return node}
+function renderSources(list){
+ const wrap=document.createElement("section");wrap.className="sources";const heading=document.createElement("h3");heading.textContent="Sources retrieved";wrap.appendChild(heading);
+ if(!list||!list.length){const note=document.createElement("p");note.className="no-source";note.textContent="No matching source passages were returned. The assistant may not have enough information to answer this question.";wrap.appendChild(note);return wrap}
+ const seen=new Set();
+ list.forEach(source=>{
+  const key=(source.title||"")+(source.url||"");if(seen.has(key))return;seen.add(key);
+  const card=document.createElement("article");card.className="source-card";
+  const title=document.createElement("div");title.className="source-title";title.textContent=source.title||"Untitled source";card.appendChild(title);
+  const section=document.createElement("div");section.className="source-section";section.textContent=source.section||"General section";card.appendChild(section);
+  if(source.url){try{const url=new URL(source.url,window.location.origin);if(url.protocol==="https:"||url.protocol==="http:"){const link=document.createElement("a");link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open original source ↗";card.appendChild(link)}}catch{}}
+  if(Number.isFinite(Number(source.similarity))){const score=document.createElement("div");score.className="source-score";score.textContent="Retrieval similarity: "+Number(source.similarity).toFixed(3)+" · Not a confidence score";card.appendChild(score)}
+  wrap.appendChild(card);
+ });
+ return wrap;
 }
-
-// Handle sidebar category selection.
-document.querySelectorAll(".category").forEach((item) => {
-  item.addEventListener("click", () => {
-
-    document.querySelectorAll(".category").forEach((button) => {
-      button.classList.remove("active");
-    });
-
-    item.classList.add("active");
-
-    // Save the selected category for the API request.
-    selectedCategory = item.dataset.category;
-
-    // Update suggested questions.
-    showSuggestions(selectedCategory);
-
-  });
-});
-
-// Load general support questions initially.
+function showSuggestions(category){suggestions.replaceChildren();questionSets[category].forEach(text=>{const btn=document.createElement("button");btn.type="button";btn.className="suggestion";btn.textContent=text;btn.addEventListener("click",()=>{question.value=text;question.focus()});suggestions.appendChild(btn)})}
+document.querySelectorAll(".category").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".category").forEach(item=>{item.classList.remove("active");item.setAttribute("aria-pressed","false")});btn.classList.add("active");btn.setAttribute("aria-pressed","true");selectedCategory=btn.dataset.category;categoryLabel.textContent=labels[selectedCategory];showSuggestions(selectedCategory)}));
 showSuggestions("general");
-
-// Send question and selected category to Flask.
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const userQuestion = question.value.trim();
-
-  if (!userQuestion) return;
-
-  button.disabled = true;
-  button.textContent = "Searching...";
-
-  answerCard.style.display = "block";
-  answer.classList.remove("error");
-  answer.textContent = "Searching the knowledge base...";
-  sources.replaceChildren();
-
-  try {
-
-    const response = await fetch("/api/ask", {
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json"
-      },
-
-      body: JSON.stringify({
-        question: userQuestion,
-
-        // This tells Flask which documents to search.
-        category: selectedCategory
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "The request failed.");
-    }
-
-    answer.textContent = data.answer || "No answer was returned.";
-
-    if (data.sources && data.sources.length) {
-
-      const heading = document.createElement("h3");
-      heading.className = "sources-heading";
-      heading.textContent = "Sources used";
-
-      sources.appendChild(heading);
-
-      // Remove duplicate source titles.
-      const uniqueSources = [];
-      const seen = new Set();
-
-      data.sources.forEach((source) => {
-
-        const key = `${source.title}|${source.url || ""}`;
-
-        if (!seen.has(key)) {
-          seen.add(key);
-          uniqueSources.push(source);
-        }
-
-      });
-
-      uniqueSources.forEach((source) => {
-
-        const item = document.createElement("div");
-        item.className = "source";
-
-        const title = document.createElement("div");
-        title.className = "source-title";
-        title.textContent = source.title || "Untitled source";
-
-        item.appendChild(title);
-
-        const section = document.createElement("div");
-        section.className = "source-section";
-        section.textContent = source.section || "General section";
-
-        item.appendChild(section);
-
-        if (source.url) {
-
-          try {
-
-            const url = new URL(source.url, window.location.origin);
-
-            if (url.protocol === "https:" || url.protocol === "http:") {
-
-              const link = document.createElement("a");
-
-              link.href = url.href;
-              link.target = "_blank";
-              link.rel = "noopener noreferrer";
-              link.textContent = "Open source →";
-
-              item.appendChild(link);
-
-            }
-
-          } catch {
-            // Skip invalid URLs.
-          }
-
-        }
-
-        const score = document.createElement("div");
-        score.className = "similarity";
-
-        score.textContent = "Similarity: " +
-          (Number.isFinite(Number(source.similarity))
-            ? Number(source.similarity).toFixed(4)
-            : "N/A");
-
-        item.appendChild(score);
-        sources.appendChild(item);
-
-      });
-
-    }
-
-    answerCard.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-
-  } catch (error) {
-
-    answer.classList.add("error");
-    answer.textContent = "Error: " + error.message;
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "Ask Assistant →";
-
-  }
-
+question.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();form.requestSubmit()}});
+form.addEventListener("submit",async event=>{
+ event.preventDefault();const userQuestion=question.value.trim();if(!userQuestion)return;
+ welcome.hidden=true;addMessage("user","YOUR QUESTION",userQuestion);
+ question.value="";submit.disabled=true;submit.textContent="Searching…";
+ const loading=addMessage("assistant","SEARCHING THE KNOWLEDGE BASE","Looking for relevant passages in the selected guides…");
+ try{
+  const response=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:userQuestion,category:selectedCategory})});
+  let data;try{data=await response.json()}catch{throw new Error("The server returned an unreadable response. Please try again.")};
+  if(!response.ok)throw new Error(data.error||"The request could not be completed.");
+  loading.remove();
+  const answerNode=addMessage("assistant","ASSISTANT RESPONSE",data.answer||"No answer was returned.");
+  answerNode.appendChild(renderSources(data.sources||[]));
+  answerNode.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
+ }catch(error){loading.remove();addMessage("error","REQUEST NOT COMPLETED",error.message+" If the problem continues, try again later.")}
+ finally{submit.disabled=false;submit.textContent="Send question ↗";question.focus()}
 });
 </script>
-
 </body>
 </html>
