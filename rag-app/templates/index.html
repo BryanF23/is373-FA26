@@ -19,6 +19,50 @@ footer{max-width:var(--max);margin:0 auto;padding:20px 24px 30px;border-top:1px 
 @media(max-width:760px){header{padding:0 18px}.workspace{grid-template-columns:1fr}main{padding:38px 16px 55px}.chat-panel{min-height:520px}.chat-body{padding:17px}.message{max-width:96%}}
 @media(max-width:480px){.header-status{display:none}.intro h1{font-size:37px}.composer-row{flex-direction:column}.submit{padding:13px}.composer-hint{display:block}.composer-hint span{display:block;margin-top:3px}footer{padding:18px;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Larger typography and a more spacious assistant workspace */
+:root{--max:1160px}
+body{font-size:16px;line-height:1.7}
+header{height:82px}
+.brand-mark{width:44px;height:44px;font-size:15px}
+.brand-name{font-size:20px}
+.brand-sub{font-size:10px}
+.header-status,.portfolio-link{font-size:13px}
+main{padding-top:72px;padding-bottom:96px}
+.intro{max-width:850px;margin-bottom:42px}
+.eyebrow{font-size:12px;letter-spacing:1.6px;margin-bottom:17px}
+.intro h1{font-size:clamp(48px,6.5vw,76px);letter-spacing:-2.8px;line-height:1.04;margin-bottom:18px}
+.intro-copy{font-size:18px;line-height:1.8;max-width:780px}
+.chat-panel{min-height:660px}
+.chat-head{padding:22px 28px}
+.chat-head strong{font-size:19px}
+.chat-head span{font-size:13px}
+.chat-body{padding:32px}
+.welcome{max-width:760px}
+.assistant-label{font-size:11px}
+.welcome h2{font-size:34px;margin:12px 0}
+.welcome>p{font-size:16px;margin-bottom:28px}
+.suggested-title{font-size:12px;margin-bottom:12px}
+.suggestions{gap:12px 26px}
+.suggestion{font-size:15px;padding:7px 0;margin-right:8px}
+.conversation{gap:20px}
+.message{font-size:16px;line-height:1.8;padding:18px 20px;max-width:90%}
+.message-meta{font-size:11px;margin-bottom:9px}
+.sources{margin-top:24px;padding-top:22px}
+.sources h3{font-size:23px;margin-bottom:14px}
+.source-card{padding:17px 18px;margin-top:11px}
+.source-title{font-size:16px}
+.source-section,.source-score{font-size:13px}
+.source-card a{font-size:14px}
+.no-source{font-size:14px;padding:14px}
+.composer{padding:22px 28px 24px}
+.composer label{font-size:15px;margin-bottom:12px}
+.composer-row{gap:12px}
+.composer textarea{min-height:64px;padding:15px;font-size:16px}
+.submit{padding:0 24px;font-size:14px}
+.composer-hint{font-size:12px;margin-top:10px}
+footer{font-size:12px;padding:24px}
+@media(max-width:760px){header{height:auto;min-height:76px;padding:14px 18px}.header-right{gap:10px}.header-status{display:none}main{padding:48px 16px 64px}.intro{margin-bottom:28px}.intro h1{font-size:clamp(42px,10vw,58px)}.intro-copy{font-size:16px}.chat-panel{min-height:580px}.chat-head{padding:17px 18px}.chat-body{padding:20px}.welcome h2{font-size:28px}.welcome>p{font-size:14px}.message{max-width:97%;font-size:15px;padding:15px 16px}.composer{padding:17px 18px 20px}.composer label{font-size:14px}.composer textarea{font-size:15px}.submit{font-size:13px;padding:13px 18px}.composer-hint{font-size:11px}footer{padding:18px;flex-direction:column}}
 </style>
 </head>
 <body>
