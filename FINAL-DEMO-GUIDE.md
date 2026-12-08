@@ -19,16 +19,16 @@ The career research compares postings from OpenAI, Anthropic, and Palantir. The 
 
 ### Design decisions visible in the portfolio
 
-- The editorial/newspaper-inspired layout uses a clear hierarchy, serif headlines, restrained red accents, and section dividers to make the page readable and easy to scan.
-- The navigation separates About, Experience, Projects, Features, Skills, and Contact.
-- The projects section highlights the XR Lab Knowledge Assistant and self-hosted application as technical work related to deployment and applied AI.
-- The NJIT feature section links to public NJIT material about the XR Lab and the Forensic Science Initiative.
+- The updated layout prioritizes a featured live project and direct case-study navigation, followed by selected work, experience, about, tools, and contact.
+- The homepage links to the hosted RAG app, its case study, source code, the Group Content System article, and a separate individual-project hub.
+- The design uses responsive layouts, semantic navigation, skip links, visible keyboard focus, and a reduced-motion preference.
+- The case studies connect design choices to the target reader and employer research rather than relying on visual style alone.
 
 ### Evidence and limits
 
 The employer comparison and its stated date (November 14, 2026) are documented in `portfolio-career/README.md`. Job postings can change, so check that the links still show the relevant role before the demo.
 
-The portfolio homepage is present, but the research README still describes detailed case studies and peer review as unfinished. Do not claim that a case study or peer review is complete unless there is a finished page or actual feedback record to show.
+The portfolio now has separate case-study pages for the portfolio/career research, RAG application, and Group Content System. The Group Content System article links to actual peer-review issues #4 and #5 and describes the recorded change/retest summaries. I have not located an individual-portfolio peer-review record, so that article states this gap rather than inventing feedback.
 
 For the oral explanation, choose one real design decision and connect it to a specific employer requirement. A supported example is emphasizing projects that show building, deploying, and explaining technical solutions because those themes appear across the three FDE postings. Explain that this is the reasoning behind the portfolio's content emphasis, not proof that an employer has reviewed or approved the portfolio.
 
@@ -94,7 +94,7 @@ The repository's Review 3 release record (December 2026) documents these results
 | Supported question | Generated an answer with retrieved sources |
 | Unsupported question | Acknowledged that the exact information was not available |
 | Repeat document import | Passed; counts remained at six documents and 17 chunks |
-| Database port exposure | No published Docker host port |
+| Database port exposure | The Review 3 notes record no public database port on the hosted deployment. The committed local `docker-compose.yml` maps host port 5433 to container port 5432, so do not use that production statement to describe the local Compose file. |
 | Public access | Website accessible without logging in |
 
 Earlier local implementation notes also record questions about Meta Quest classroom preparation, Arkio Revit import, and VirtualSpeech login. Those were described as useful initial functional checks, but exact retrieved chunk IDs, similarity rankings, and claim-by-claim fact checks were not saved. Do not describe them as a formal benchmark.
@@ -152,3 +152,31 @@ These are documented implementation refinements. The commit history does not est
 The recorded Review 3 notes state that I built and deployed the individual RAG application, prepared and imported the knowledge-base documents, configured the database and hosting, and tested the application. They also state that I used ChatGPT for troubleshooting and guidance during development and deployment.
 
 For the demo, I should be able to explain the code and decisions myself. I should not present AI assistance as work I completed independently, and I should be clear about which troubleshooting or drafting help I received.
+
+
+## 9. Final design and evidence checklist
+
+### Portfolio
+- [ ] Open the hosted homepage and use the new **Case studies** navigation link.
+- [ ] Open each article: portfolio/career, RAG app, and Group Content System.
+- [ ] Click every project, source-code, evidence, and contact link.
+- [ ] Use only the keyboard: Tab through navigation and actions; confirm the focus indicator is visible and links work.
+- [ ] Repeat the same navigation on a phone-sized viewport; check that text, cards, and navigation do not overflow.
+- [ ] Distinguish GitHub Pages deployment success from manual browser checks. A passing workflow does not prove every link or layout is correct.
+
+### RAG application
+- [ ] On the hosted app, ask one supported question and record the exact answer and source card.
+- [ ] Open the citation and verify that the original source supports the answer.
+- [ ] Ask one unsupported question and record the exact response; explain what evidence is missing and what the user should be told.
+- [ ] Verify the selected category filter changes the search scope.
+- [ ] Demonstrate persistence after a database restart and repeat import only if you can access the deployed environment or saved logs that prove it.
+- [ ] Explain that the similarity number is a retrieval ranking signal, not a confidence score.
+
+### Evidence labels
+- **Recorded release check:** a result documented in the December Review 3 record.
+- **CI check:** a GitHub Actions result for a specific commit; it verifies the workflow, not manual user behavior.
+- **Hosted manual check:** a test you personally run in the deployed browser or server and capture with a timestamp/screenshot.
+- **Not yet verified:** any behavior you have not rerun or cannot point to a saved record for.
+
+### Local versus hosted database configuration
+The committed development Compose file maps local host port 5433 to PostgreSQL container port 5432. The Review 3 record separately states that the hosted deployment did not publish the database port. Keep these environments distinct when explaining security and deployment.
