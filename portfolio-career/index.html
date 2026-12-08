@@ -1,482 +1,160 @@
-
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>Bryan Fontanez | HCI, XR & Applied Technology</title>
-
-  <meta name="description" content="Bryan Fontanez's portfolio featuring work in human-computer interaction, extended reality, applied technology, and AI.">
-
+  <meta name="description" content="Bryan Fontanez builds practical technology experiences across applied AI, XR, and human-computer interaction.">
+  <meta name="theme-color" content="#f4f3ef">
+  <title>Bryan Fontanez — Applied AI, XR & Human-Computer Interaction</title>
   <link rel="stylesheet" href="styles.css">
-
-  <style>
-    /* About section photo */
-    .about-photo-wrap {
-      margin-top: 28px;
-      max-width: 340px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #eeeeee;
-    }
-    .about-photo {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      object-position: center 25%;
-    }
-
-    /* NJIT editorial feature stories */
-
-    .feature-story {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 35px;
-      align-items: center;
-      padding: 35px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .feature-story:first-of-type {
-      border-top: 1px solid var(--border);
-    }
-
-    .feature-image-link {
-      display: block;
-      overflow: hidden;
-      background: #eeeeee;
-    }
-
-    .feature-image {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      transition: transform 0.3s ease;
-    }
-
-    .feature-image-link:hover .feature-image {
-      transform: scale(1.025);
-    }
-
-    .feature-copy h3 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.7rem, 3vw, 2.4rem);
-      font-weight: 500;
-      line-height: 1.15;
-      margin-bottom: 15px;
-    }
-
-    .feature-copy p:not(.project-tag) {
-      color: #555555;
-      font-size: 1rem;
-      margin-bottom: 18px;
-    }
-
-    .feature-link {
-      display: inline-block;
-      color: var(--accent);
-      font-family: Arial, sans-serif;
-      font-size: 0.82rem;
-      font-weight: bold;
-      border-bottom: 1px solid var(--accent);
-      padding-bottom: 3px;
-    }
-
-    .feature-link:hover {
-      color: var(--text);
-      border-color: var(--text);
-    }
-
-    .image-caption {
-      color: var(--muted);
-      font-family: Arial, sans-serif;
-      font-size: 0.72rem;
-      line-height: 1.5;
-      margin-top: 8px;
-    }
-
-    @media (max-width: 760px) {
-      .feature-story {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-    }
-  </style>
 </head>
-
 <body>
-
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="#home">BF.</a>
-
+    <a class="brand" href="#top" aria-label="Bryan Fontanez home">BF<span>.</span></a>
     <nav aria-label="Main navigation">
-      <a href="#about">About</a>
+      <a href="#work">Work</a>
       <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="individual-projects.html">Individual Final Articles</a>
-      <a href="group-content-system.html">Group Content System</a>
-      <a href="#njit-features">Features</a>
-      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <main>
-
-    <!-- HERO -->
-
-    <section class="hero" id="home">
-      <p class="eyebrow">Human-Computer Interaction · XR · Applied Technology</p>
-
-      <h1>Exploring how people experience technology.</h1>
-
-      <p class="lead">
-        I'm a Human-Computer Interaction student at NJIT interested in
-        extended reality, interactive experiences, and practical AI tools.
-        I enjoy exploring technology and building solutions around real
-        user needs.
-      </p>
-
-      <div class="hero-actions">
-        <a class="button primary" href="#projects">Explore my work</a>
-        <a class="button secondary" href="#contact">Get in touch</a>
-      </div>
-
-      <div class="hero-note">
-        <span class="availability-dot"></span>
-        <span>Human-Computer Interaction · NJIT</span>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-
-    <section id="about" class="section about-section">
-      <div>
-        <p class="eyebrow">Background</p>
-        <h2>About Me</h2>
-        <div class="about-photo-wrap">
-          <img class="about-photo"
-               src="images/bryan-graduation.webp"
-               alt="Bryan Fontanez in his graduation cap and gown"
-               loading="lazy">
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> HCI · Applied AI · Extended Reality</p>
+        <h1>I build technology that helps people <em>get things done.</em></h1>
+        <p class="hero-intro">I'm Bryan, a Human-Computer Interaction student and Innovation Technician interested in applied AI, immersive technology, and building useful tools around real-world problems.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://rag.bryanfselfhosted.xyz/" target="_blank" rel="noopener noreferrer">Try my XR knowledge assistant <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="rag-app.html">Read the case study <span aria-hidden="true">→</span></a>
         </div>
+        <p class="hero-footnote">A live project you can try, not just a description.</p>
+      </div>
+      <aside class="hero-aside" aria-label="Featured project summary">
+        <div class="feature-label"><span class="status-dot"></span> Featured project</div>
+        <p class="feature-kicker">01 / Applied AI</p>
+        <h2>XR Lab Knowledge Assistant</h2>
+        <p>Ask about XR tools and guides. Review the answer, then open the source material behind it.</p>
+        <div class="feature-stack"><span>Flask</span><span>PostgreSQL</span><span>pgvector</span><span>OpenAI API</span></div>
+        <a href="https://rag.bryanfselfhosted.xyz/" target="_blank" rel="noopener noreferrer" class="feature-arrow">Open live assistant <span aria-hidden="true">↗</span></a>
+      </aside>
+    </section>
+
+    <section class="proof-strip" aria-label="Portfolio focus">
+      <div><span class="proof-number">01</span><span>Understand the problem</span></div>
+      <div><span class="proof-number">02</span><span>Build and test a solution</span></div>
+      <div><span class="proof-number">03</span><span>Make the result usable</span></div>
+    </section>
+
+    <section class="section work-section" id="work">
+      <div class="section-heading">
+        <div><p class="eyebrow">Selected work</p><h2>Projects with a purpose.</h2></div>
+        <p>Start with the live demo. The case studies explain the decisions, process, and evidence behind each project.</p>
       </div>
 
-      <div class="section-content">
-        <p class="large-copy">
-          Interested in the intersection of people, technology,
-          and the experiences we create.
-        </p>
+      <article class="work-feature">
+        <div class="work-index">01 <span>FEATURED PROJECT</span></div>
+        <div class="work-main">
+          <p class="project-type">Applied AI / Retrieval-augmented generation</p>
+          <h3>XR Lab Knowledge Assistant</h3>
+          <p>A question-answering tool for XR Lab documentation. It retrieves relevant passages from the knowledge base and returns an answer with source links, so users can check the material themselves.</p>
+          <div class="work-actions">
+            <a class="text-action" href="https://rag.bryanfselfhosted.xyz/" target="_blank" rel="noopener noreferrer">Try the live app ↗</a>
+            <a class="text-action" href="rag-app.html">Explore the case study →</a>
+            <a class="text-action muted-action" href="https://github.com/BryanF23/is373-FA26/tree/main/rag-app" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+          </div>
+          <div class="project-tags"><span>Python</span><span>Flask</span><span>PostgreSQL</span><span>pgvector</span><span>OpenAI</span></div>
+        </div>
+        <div class="work-visual rag-visual" aria-hidden="true">
+          <div class="visual-top"><span>XR LAB / KNOWLEDGE</span><span>01—03</span></div>
+          <div class="visual-message user-message">How do I open a Revit model in Arkio?</div>
+          <div class="visual-response"><span class="response-label">RETRIEVED RESPONSE</span><div class="response-line long"></div><div class="response-line"></div><div class="response-line short"></div><div class="visual-source">↗ Source document attached</div></div>
+          <div class="visual-bottom">QUESTION → RETRIEVAL → ANSWER + EVIDENCE</div>
+        </div>
+      </article>
 
-        <p>
-          I'm a Human-Computer Interaction student at the New Jersey
-          Institute of Technology. Through coursework, research, and
-          hands-on experience, I've explored user experiences,
-          immersive technology, technical documentation, and
-          application development.
-        </p>
-
-        <p>
-          I'm especially interested in Forward Deployed Engineering
-          and applied AI, where understanding a problem and building
-          a useful technical solution go hand in hand.
-        </p>
+      <div class="work-grid">
+        <article class="work-card">
+          <p class="work-card-number">02 / Infrastructure</p>
+          <h3>Self-Hosted Web Application</h3>
+          <p>Deployed a Flask application on a DigitalOcean droplet using Docker Compose, PostgreSQL, and Traefik. The project gave me hands-on experience with containers, networking, and server configuration.</p>
+          <div class="project-tags"><span>Python</span><span>Docker</span><span>PostgreSQL</span><span>Traefik</span></div>
+          <a class="text-action" href="https://github.com/BryanF23/is373-FA26" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+        </article>
+        <article class="work-card">
+          <p class="work-card-number">03 / Content systems</p>
+          <h3>Python Study Guide — Group Content System</h3>
+          <p>A shared study-guide website for beginner Python learners. My work focused on reviewing content, checking examples and sources, testing search and imports, and communicating improvements to my teammate.</p>
+          <div class="project-tags"><span>Testing</span><span>Content review</span><span>JavaScript</span></div>
+          <a class="text-action" href="group-content-system.html">Read project article →</a>
+        </article>
+        <article class="work-card">
+          <p class="work-card-number">04 / Immersive technology</p>
+          <h3>XR Learning & Lab Research</h3>
+          <p>Researched XR platforms, applications, and hardware for educational and professional training environments, with attention to deployment, support, and classroom use.</p>
+          <div class="project-tags"><span>XR</span><span>VR</span><span>Research</span></div>
+          <a class="text-action" href="https://www.njit.edu/emergingtech/extended-reality-xr-lab" target="_blank" rel="noopener noreferrer">Explore NJIT's XR Lab ↗</a>
+        </article>
+        <article class="work-card">
+          <p class="work-card-number">05 / Interactive development</p>
+          <h3>Unity Interactive Projects</h3>
+          <p>Coursework exploring 3D environments, gameplay mechanics, user input, and interface feedback through interactive prototypes.</p>
+          <div class="project-tags"><span>Unity</span><span>C#</span><span>Interaction</span></div>
+          <span class="work-note">Coursework / prototypes</span>
+        </article>
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
-
-    <section id="experience" class="section experience-section">
-      <div>
-        <p class="eyebrow">Professional Experience</p>
-        <h2>Experience</h2>
+    <section class="section experience-section" id="experience">
+      <div class="section-heading">
+        <div><p class="eyebrow">Experience</p><h2>Working with technology and people.</h2></div>
+        <p>My work combines hands-on technical support with research, documentation, and helping people use unfamiliar tools.</p>
       </div>
-
-      <article class="experience-card">
+      <article class="experience-row">
+        <div><p class="project-type">NJIT · Office of Digital Learning</p><h3>Innovation Technician</h3><p class="experience-meta">NJIT Extended Reality Lab</p></div>
         <div>
-          <p class="project-tag">NJIT · Office of Digital Learning</p>
-          <h3>Innovation Technician</h3>
-          <p class="experience-meta">NJIT XR Lab</p>
-        </div>
-
-        <div class="experience-description">
-          <p>
-            Support the university's Extended Reality Lab by helping
-            students and faculty explore immersive technology and
-            its potential applications in education.
-          </p>
-
-          <ul>
-            <li>Demonstrate VR applications and immersive experiences.</li>
-            <li>Configure, update, and troubleshoot VR headsets.</li>
-            <li>Research XR platforms, applications, and hardware.</li>
-            <li>Create technical documentation and learning resources.</li>
-            <li>Support XR lab equipment and daily operations.</li>
+          <p>I help maintain and demonstrate immersive technology used by students and faculty. The role has given me experience translating technical tools into practical experiences for people with different levels of familiarity.</p>
+          <ul class="evidence-list">
+            <li>Demonstrate VR applications and help students and faculty get started.</li>
+            <li>Configure, update, and troubleshoot Meta Quest headsets and lab equipment.</li>
+            <li>Research XR applications, platforms, and hardware for educational use.</li>
+            <li>Create knowledge-base articles and technical learning resources.</li>
+            <li>Support lab events, equipment readiness, and day-to-day operations.</li>
           </ul>
         </div>
       </article>
     </section>
 
-    <!-- PROJECTS -->
-
-    <section id="projects" class="section">
-      <div class="section-heading">
-        <p class="eyebrow">Selected Work</p>
-        <h2>Projects</h2>
-        <p>Some of the technical projects and research I've worked on.</p>
-      </div>
-
-      <div class="project-grid">
-
-        <article class="project-card featured-project">
-          <p class="project-tag">AI · Retrieval · Web Development</p>
-          <h3>XR Lab Knowledge Assistant</h3>
-          <p>
-            A retrieval-augmented generation application designed to
-            help users find information in XR Lab guides and technical
-            documentation. Built using Flask, PostgreSQL, pgvector,
-            and OpenAI models.
-          </p>
-
-          <div class="project-footer">
-            <span>Flask · PostgreSQL · pgvector · OpenAI</span>
-            <a href="rag-app.html">Read case study →</a>
-            <a href="https://rag.bryanfselfhosted.xyz"
-               target="_blank" rel="noopener noreferrer">Try live app →</a>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <p class="project-tag">Infrastructure · Web Development</p>
-          <h3>Self-Hosted Web Application</h3>
-          <p>
-            A web application deployed on a DigitalOcean server using
-            Docker, Flask, PostgreSQL, and Traefik. Explored container
-            management, reverse proxy configuration, and deployment.
-          </p>
-
-          <div class="project-footer">
-            <span>Python · Docker · PostgreSQL</span>
-            <a href="https://github.com/BryanF23/is373-FA26"
-               target="_blank" rel="noopener noreferrer">
-              View GitHub →
-            </a>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <p class="project-tag">IS373 · Content Systems · Testing</p>
-          <h3>Group Content System – Python Study Guides</h3>
-          <p>
-            A shared Python study guide website. My contribution focused
-            on reviewing search results, checking source links and examples,
-            testing imports, and passing peer-review feedback to my teammate.
-          </p>
-          <div class="project-footer">
-            <span>HTML · JavaScript · Python · GitHub</span>
-            <a href="group-content-system.html">Read project article →</a>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <p class="project-tag">XR · Interactive Development</p>
-          <h3>Interactive Unity Projects</h3>
-          <p>
-            Coursework exploring interactive 3D environments,
-            gameplay mechanics, user input, and interface feedback
-            using Unity.
-          </p>
-
-          <div class="project-footer">
-            <span>Unity · C# · 3D Interaction</span>
-            <span>Coursework</span>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <p class="project-tag">Research · Emerging Technology</p>
-          <h3>XR Learning & Lab Research</h3>
-          <p>
-            Research into immersive applications, VR hardware,
-            and software platforms for educational and professional
-            training environments.
-          </p>
-
-          <div class="project-footer">
-            <span>XR · VR · Research</span>
-            <a href="https://www.njit.edu/emergingtech/extended-reality-xr-lab"
-               target="_blank" rel="noopener noreferrer">
-              Explore NJIT XR Lab →
-            </a>
-          </div>
-        </article>
-
+    <section class="section about-section" id="about">
+      <div class="about-heading"><p class="eyebrow">A little about me</p><h2>Curious by default. Practical by design.</h2></div>
+      <div class="about-copy">
+        <p class="about-lead">I'm studying Human-Computer Interaction at the New Jersey Institute of Technology.</p>
+        <p>I'm interested in the space between people and technology: how someone approaches a problem, how an interface guides them, and how a technical system can make a task easier. My experience spans XR lab support, technical research, prototyping, web development, and applied AI.</p>
+        <p>I'm currently exploring Forward Deployed Engineering and Applied AI roles because they combine building software with understanding the people and workflows it is meant to support.</p>
+        <a class="text-action" href="portfolio-case-study.html">How I shaped this portfolio →</a>
       </div>
     </section>
 
-    <!-- NJIT FEATURES -->
-
-    <section id="njit-features" class="section">
-
-      <div class="section-heading">
-        <p class="eyebrow">NJIT · Experience & Recognition</p>
-        <h2>Featured Work & Stories</h2>
-        <p>
-          Highlights of my involvement with emerging technology
-          and forensic science at NJIT.
-        </p>
-      </div>
-
-      <!-- XR LAB STORY -->
-
-      <article class="feature-story">
-
-        <div>
-          <a class="feature-image-link"
-             href="https://www.njit.edu/emergingtech/extended-reality-xr-lab"
-             target="_blank" rel="noopener noreferrer">
-
-            <img
-              class="feature-image"
-              src="https://www.njit.edu/emergingtech/sites/njit.edu.emergingtech/files/20240417_134515%20copy.jpg"
-              alt="NJIT Extended Reality Lab opening day"
-              loading="lazy">
-          </a>
-
-          <p class="image-caption">
-            NJIT Extended Reality Lab. Image courtesy of NJIT.
-          </p>
-        </div>
-
-        <div class="feature-copy">
-          <p class="project-tag">XR · NJIT Innovation</p>
-
-          <h3>Exploring the Future of Extended Reality at NJIT</h3>
-
-          <p>
-            Through my work as an Innovation Technician in NJIT's
-            XR Lab, I've helped support immersive technology
-            experiences, assist with VR demonstrations, troubleshoot
-            equipment, and explore how XR can be used in education
-            and training.
-          </p>
-
-          <a class="feature-link"
-             href="https://www.njit.edu/emergingtech/extended-reality-xr-lab"
-             target="_blank" rel="noopener noreferrer">
-            Explore NJIT's XR Lab →
-          </a>
-        </div>
-
-      </article>
-
-      <!-- FORENSIC SCIENCE STORY -->
-
-      <article class="feature-story">
-
-        <div>
-          <a class="feature-image-link"
-             href="https://news.njit.edu/njits-forensic-science-initiative-celebrates-first-graduates"
-             target="_blank" rel="noopener noreferrer">
-
-            <img
-              class="feature-image"
-              src="https://news.njit.edu/sites/news/files/FSI3.png"
-              alt="Bryan Fontanez, Santiago Parhuana, and Caleb Osorio featured in NJIT News"
-              loading="lazy">
-          </a>
-
-          <p class="image-caption">
-            Bryan Fontanez, Santiago Parhuana, and Caleb Osorio.
-            Image courtesy of NJIT News.
-          </p>
-        </div>
-
-        <div class="feature-copy">
-          <p class="project-tag">Virtual Reality · Forensic Science</p>
-
-          <h3>Building a Virtual Reality Crime Scene Experience</h3>
-
-          <p>
-            As part of NJIT's Forensic Science Initiative, I worked
-            with Santiago Parhuana and Caleb Osorio to develop a
-            virtual reality experience that allows students to
-            practice investigative skills in simulated crime scenes.
-          </p>
-
-          <p>
-            The project explored how immersive environments can
-            support forensic science education and provide students
-            with interactive learning experiences.
-          </p>
-
-          <a class="feature-link"
-             href="https://news.njit.edu/njits-forensic-science-initiative-celebrates-first-graduates"
-             target="_blank" rel="noopener noreferrer">
-            Read the NJIT News article →
-          </a>
-        </div>
-
-      </article>
-
-    </section>
-
-    <!-- SKILLS -->
-
-    <section id="skills" class="section">
-      <div class="section-heading">
-        <p class="eyebrow">Tools & Interests</p>
-        <h2>Skills & Technologies</h2>
-      </div>
-
-      <div class="skill-list">
-        <span>Human-Computer Interaction</span>
-        <span>XR / VR</span>
-        <span>Unity</span>
-        <span>Python</span>
-        <span>Flask</span>
-        <span>Docker</span>
-        <span>PostgreSQL</span>
-        <span>pgvector</span>
-        <span>OpenAI API</span>
-        <span>Technical Documentation</span>
-        <span>Prototyping</span>
-        <span>Research</span>
+    <section class="section capabilities-section" id="capabilities">
+      <div class="section-heading"><div><p class="eyebrow">Toolkit</p><h2>Tools I work with.</h2></div><p>A snapshot of tools and areas I've used in coursework, projects, and the XR Lab.</p></div>
+      <div class="capability-groups">
+        <div><h3>Development</h3><p>Python · Java · JavaScript · Flask · HTML/CSS · SQL</p></div>
+        <div><h3>AI & data</h3><p>OpenAI API · RAG · Embeddings · PostgreSQL · pgvector</p></div>
+        <div><h3>XR & prototyping</h3><p>Unity · Blender · Meta Quest · Fusion 360</p></div>
+        <div><h3>Infrastructure & media</h3><p>Docker · Traefik · DigitalOcean · Adobe Premiere Pro</p></div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-
-    <section id="contact" class="section contact-section">
-      <p class="eyebrow">Get in Touch</p>
-      <h2>Let's connect.</h2>
-
-      <p>
-        Interested in my work or want to connect? Feel free to
-        explore my projects and reach out.
-      </p>
-
-      <div class="hero-actions">
-        <a class="button primary"
-           href="https://github.com/BryanF23"
-           target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
-      </div>
+    <section class="contact-section" id="contact">
+      <p class="eyebrow">Contact</p>
+      <h2>Want to talk about a project?</h2>
+      <p>Take a look at the work, try the XR assistant, or find me on GitHub.</p>
+      <div class="hero-actions"><a class="button button-primary" href="https://github.com/BryanF23" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a><a class="button button-secondary" href="https://github.com/BryanF23/is373-FA26" target="_blank" rel="noopener noreferrer">Portfolio repository ↗</a></div>
     </section>
-
   </main>
-
-  <footer>
-    <span>© <span id="year"></span> Bryan Fontanez</span>
-    <a href="#home">Back to top ↑</a>
-  </footer>
-
+  <footer><span>© <span id="year"></span> Bryan Fontanez</span><span>Built with curiosity and a lot of iteration.</span><a href="#top">Back to top ↑</a></footer>
   <script src="script.js"></script>
-
 </body>
 </html>
