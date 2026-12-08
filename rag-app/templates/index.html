@@ -60,7 +60,6 @@ const welcome=document.getElementById("welcome");
 const suggestions=document.getElementById("suggestions");
 
 const selectedCategory="general";
-const selectedCategory="general";
 const questionExamples=["How do I import a Revit model into Arkio?","What applications are available in the XR Lab?","What should I check before using a VR headset?"];
 function addMessage(kind,label,text){const node=document.createElement("div");node.className="message "+kind;const meta=document.createElement("span");meta.className="message-meta";meta.textContent=label;node.append(meta,document.createTextNode(text));conversation.appendChild(node);return node}
 function renderSources(list){
@@ -95,7 +94,7 @@ form.addEventListener("submit",async event=>{
   answerNode.appendChild(renderSources(data.sources||[]));
   answerNode.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
  }catch(error){loading.remove();addMessage("error","REQUEST NOT COMPLETED",error.message+" If the problem continues, try again later.")}
- finally{submit.disabled=false;submit.textContent="Send question ↗";question.focus()}
+ finally{submit.disabled=false;submit.textContent="Ask ↗";question.focus()}
 });
 </script>
 </body>
