@@ -56,3 +56,56 @@ footer{max-width:var(--max);margin:auto;padding:23px 28px;display:flex;justify-c
 .hero-links a,.contact-links a{border-bottom:1px solid #9eafa4;padding-bottom:3px}
 .hero-links a:hover,.contact-links a:hover{color:var(--accent);border-color:var(--accent)}
 .hero-links span,.contact-links span{color:var(--muted);padding:0 8px}
+
+
+/* Larger, more confident type and a roomier portfolio layout */
+:root{--max:1280px}
+body{font-size:17px;line-height:1.75}
+.site-header{height:88px;padding-left:36px;padding-right:36px}
+.brand{font-size:1.9rem}
+nav{gap:36px}
+nav a{font-size:.98rem}
+main{padding-left:36px;padding-right:36px}
+.hero{grid-template-columns:minmax(0,1.5fr) minmax(330px,.8fr);gap:76px;padding:118px 0 104px;min-height:680px}
+.hero h1{font-size:clamp(4.2rem,7.4vw,7.4rem);max-width:850px;line-height:.98}
+.hero-intro{font-size:1.24rem;max-width:760px;line-height:1.85}
+.hero-links,.contact-links{font-size:1rem}
+.hero-aside{padding:36px;min-height:390px}
+.hero-aside h2{font-size:2.35rem;max-width:360px}
+.hero-aside>p:not(.feature-kicker){font-size:1rem}
+.feature-label{font-size:.76rem}
+.feature-kicker{font-size:.76rem}
+.feature-stack span,.project-tags span{font-size:.72rem;padding:6px 10px}
+.feature-arrow{font-size:.95rem}
+.proof-strip>div{font-size:.95rem;padding:24px}
+.proof-number{font-size:.78rem}
+.section{padding:112px 0}
+.section-heading{margin-bottom:48px}
+.section-heading h2,.about-heading h2{font-size:clamp(2.8rem,4.8vw,4.5rem)}
+.section-heading>p{font-size:1.05rem;max-width:430px}
+.work-feature{grid-template-columns:140px minmax(0,1.15fr) minmax(320px,.9fr);gap:36px;padding:42px 0 48px}
+.work-index{font-size:.82rem}
+.work-index span{font-size:.68rem}
+.project-type,.work-card-number{font-size:.78rem}
+.work-main h3,.experience-row h3{font-size:2.2rem}
+.work-main>p:not(.project-type),.work-card>p:not(.work-card-number),.experience-row>div:nth-child(2)>p,.about-copy p{font-size:1.05rem;line-height:1.85}
+.text-action{font-size:.95rem}
+.work-visual{min-height:310px;padding:24px}
+.work-grid{column-gap:60px}
+.work-card{padding:38px 0}
+.work-card h3{font-size:1.75rem}
+.experience-row{gap:72px;padding:38px 0}
+.evidence-list{font-size:1rem;line-height:1.8}
+.about-section{gap:90px}
+.about-copy .about-lead{font-size:1.65rem}
+.about-photo{max-width:390px}
+.capability-groups{gap:0 56px}
+.capability-groups>div{padding:28px 0}
+.capability-groups h3{font-size:1.1rem}
+.capability-groups p{font-size:1rem}
+.contact-section{padding:95px 0 110px}
+.contact-section h2{font-size:clamp(3rem,5.4vw,5rem)}
+.contact-section>p:not(.eyebrow){font-size:1.05rem}
+footer{padding:28px 36px;font-size:.8rem}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:42px;padding:85px 0}.hero-aside{max-width:620px}.work-feature{grid-template-columns:90px 1fr}.work-visual{grid-column:2}}
+@media(max-width:650px){body{font-size:16px}.site-header{padding:15px 20px;min-height:76px}nav{gap:12px}nav a{font-size:.82rem}main{padding:0 20px}.hero{padding:68px 0 58px;gap:30px}.hero h1{font-size:clamp(3.35rem,14vw,4.8rem)}.hero-intro{font-size:1.08rem}.hero-aside{padding:25px;min-height:340px}.section{padding:70px 0}.section-heading h2,.about-heading h2{font-size:2.7rem}.section-heading>p{font-size:.98rem}.work-feature{grid-template-columns:1fr;gap:14px}.work-visual{grid-column:auto}.work-main h3{font-size:1.9rem}.work-main>p:not(.project-type),.work-card>p:not(.work-card-number),.experience-row>div:nth-child(2)>p,.about-copy p{font-size:1rem}.work-card h3{font-size:1.55rem}.experience-row,.about-section{gap:24px}.about-copy .about-lead{font-size:1.4rem}.capability-groups p{font-size:.95rem}footer{padding:20px}}
