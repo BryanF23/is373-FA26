@@ -50,3 +50,9 @@ footer{max-width:var(--max);margin:auto;padding:23px 28px;display:flex;justify-c
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
 .about-photo{margin-top:26px;max-width:330px}.about-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 35%;border:1px solid var(--line);filter:saturate(.86)}.about-photo figcaption{font:500 .62rem 'DM Mono',monospace;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-top:9px}
+
+/* Direct, understated navigation links */
+.hero-links,.contact-links{margin-top:28px;font-size:.88rem;font-weight:700;color:var(--green)}
+.hero-links a,.contact-links a{border-bottom:1px solid #9eafa4;padding-bottom:3px}
+.hero-links a:hover,.contact-links a:hover{color:var(--accent);border-color:var(--accent)}
+.hero-links span,.contact-links span{color:var(--muted);padding:0 8px}
