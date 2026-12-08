@@ -60,13 +60,8 @@ const welcome=document.getElementById("welcome");
 const suggestions=document.getElementById("suggestions");
 
 const selectedCategory="general";
-const questionSets={
- general:["What applications are available in the XR Lab?","How do I get help with an XR headset?","What should I check before using a VR headset?"],
- quest:["How do I use a Meta Quest 3?","What should I do if a controller stops responding?","How do I adjust the headset?"],
- arkio:["How do I view a Revit model in Arkio?","How do I import a Revit model?","How do I open a model on another device?"],
- virtualspeech:["How do I start a VirtualSpeech session?","How do I begin a practice session?","What should I do before starting VirtualSpeech?"]
-};
-const labels={general:"Searching all available guides",quest:"Searching Meta Quest guides",arkio:"Searching Arkio guides",virtualspeech:"Searching VirtualSpeech guides"};
+const selectedCategory="general";
+const questionExamples=["How do I import a Revit model into Arkio?","What applications are available in the XR Lab?","What should I check before using a VR headset?"];
 function addMessage(kind,label,text){const node=document.createElement("div");node.className="message "+kind;const meta=document.createElement("span");meta.className="message-meta";meta.textContent=label;node.append(meta,document.createTextNode(text));conversation.appendChild(node);return node}
 function renderSources(list){
  const wrap=document.createElement("section");wrap.className="sources";const heading=document.createElement("h3");heading.textContent="Sources retrieved";wrap.appendChild(heading);
